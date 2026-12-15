@@ -1,0 +1,31 @@
+{
+  "name": "CS-Scout Web (Codespaces)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
+  "forwardPorts": [5000],
+  "portsAttributes": {
+    "5000": {
+      "label": "CS-Scout",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "containerEnv": {
+    "CS_SCOUT_HOST": "0.0.0.0",
+    "CS_SCOUT_PORT": "5000",
+    "CS_SCOUT_LOCAL_MODE": "false",
+    "CS_SCOUT_DEMO_MAX_DOWNLOAD_MB": "1024",
+    "CS_SCOUT_DEMO_CACHE_LIMIT_GB": "10",
+    "CS_SCOUT_DEMO_CACHE_TARGET_GB": "6",
+    "CS_SCOUT_DEMO_MIN_FREE_GB": "4",
+    "CS_SCOUT_DEMO_TASK_DOWNLOAD_LIMIT_GB": "8",
+    "CS_SCOUT_FAST_DOWNLOAD_WORKERS": "2",
+    "CS_SCOUT_FAST_PARSE_WORKERS": "1",
+    "CS_SCOUT_FAST_PARSE_MEMORY_PER_WORKER_MB": "2048",
+    "CS_SCOUT_FAST_PARSE_MEMORY_RESERVE_MB": "1024",
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "postAttachCommand": "bash .devcontainer/start.sh && bash .devcontainer/show-key.sh"
+}
