@@ -1,7 +1,9 @@
 {
   "name": "CS-Scout Web (Codespaces)",
   "image": "mcr.microsoft.com/devcontainers/python:3.11-bookworm",
-  "forwardPorts": [5000],
+  "forwardPorts": [
+    5000
+  ],
   "portsAttributes": {
     "5000": {
       "label": "CS-Scout",
@@ -23,7 +25,8 @@
     "CS_SCOUT_FAST_PARSE_MEMORY_PER_WORKER_MB": "2048",
     "CS_SCOUT_FAST_PARSE_MEMORY_RESERVE_MB": "1024",
     "PYTHONUNBUFFERED": "1",
-    "PYTHONDONTWRITEBYTECODE": "1"
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CS_SCOUT_SECRET_KEY": "cs-scout-2026-7f3a9c2e"
   },
   "postCreateCommand": "bash .devcontainer/post-create.sh",
   "postStartCommand": "bash .devcontainer/start.sh",
