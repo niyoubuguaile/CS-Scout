@@ -9,7 +9,9 @@ if [ ! -s "${secret_file}" ]; then
   exit 1
 fi
 
-export CS_SCOUT_SECRET_KEY="$(cat "${secret_file}")"
+if [ -z "${CS_SCOUT_SECRET_KEY:-}" ]; then
+  export CS_SCOUT_SECRET_KEY="$(cat "${secret_file}")"
+fi
 export CS_SCOUT_HOST="${CS_SCOUT_HOST:-0.0.0.0}"
 export CS_SCOUT_PORT="${CS_SCOUT_PORT:-5000}"
 
